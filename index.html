@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VELO — магазин велосипедов: каталог, характеристики и сравнение моделей.">
+  <title>VELO — свобода движения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="VELO, главная"><span class="logo-mark">V.</span> VELO<span class="logo-dot">.</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a><a href="#compare">Сравнение <span id="nav-count">0</span></a><a href="#about">О магазине</a><a href="#contacts">Контакты</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ТВОЙ МАРШРУТ. ТВОИ ПРАВИЛА.</p>
+        <h1 id="hero-title">Движение<br>без <em>границ.</em></h1>
+        <p class="hero-description">От утренней поездки по городу до новых троп за его пределами. Найди велосипед, который подходит именно тебе.</p>
+        <a class="button primary" href="#catalog">Выбрать велосипед <span aria-hidden="true">↗</span></a>
+        <div class="hero-meta"><span>01 / КОЛЛЕКЦИЯ</span><span>ГОРОД · ТРЕЙЛ · ШОССЕ</span></div>
+      </div>
+      <div class="hero-art">
+        <span class="hero-word" aria-hidden="true">RIDE</span>
+        <span class="hero-index" id="hero-index">01 / 20</span>
+        <img id="hero-bike" src="assets/trail.svg" alt="VELO Trail 29">
+        <div class="hero-art-caption">
+          <button type="button" class="hero-model" id="hero-details" aria-label="Подробнее о велосипеде"><strong id="hero-name">VELO Trail 29</strong><small id="hero-price">45 990 ₽</small></button>
+          <div class="hero-controls"><button type="button" id="hero-prev" aria-label="Предыдущий велосипед">←</button><button type="button" id="hero-next" aria-label="Следующий велосипед">→</button></div>
+        </div>
+      </div>
+    </section>
+    <div class="container benefits" aria-label="Преимущества магазина">
+      <div><span class="benefit-icon">01.</span><div><strong>Для любого маршрута</strong><small>Город, трасса и бездорожье</small></div></div>
+      <div><span class="benefit-icon">02.</span><div><strong>Понятный выбор</strong><small>Сравнение по характеристикам</small></div></div>
+      <div><span class="benefit-icon">03.</span><div><strong>Поможем подобрать</strong><small>Консультация перед покупкой</small></div></div>
+    </div>
+    <section class="container section" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">01 / КАТАЛОГ</p><h2>Найди свой VELO<span class="accent">.</span></h2></div><p>20 моделей для разных стилей езды. Изучи характеристики и сравни подходящие варианты.</p></div>
+      <div class="filters">
+        <div class="filter-buttons" id="filters" aria-label="Категории велосипедов"><button class="filter active" data-category="all" aria-pressed="true">Все</button><button class="filter" data-category="mountain" aria-pressed="false">Горные</button><button class="filter" data-category="city" aria-pressed="false">Городские</button><button class="filter" data-category="road" aria-pressed="false">Шоссейные</button><button class="filter" data-category="gravel" aria-pressed="false">Гравийные</button></div>
+        <div class="sort-wrap"><span class="sort-label">Сортировка:</span><div class="sort-options" id="sort" role="group" aria-label="Сортировка каталога"><button type="button" data-sort="default" class="active" aria-pressed="true">Рекомендуемые</button><button type="button" data-sort="asc" aria-pressed="false">Дешевле ↑</button><button type="button" data-sort="desc" aria-pressed="false">Дороже ↓</button></div></div>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="products" id="products"></div>
+      <noscript>Для просмотра каталога и сравнения включите JavaScript.</noscript>
+    </section>
+    <section class="compare-section" id="compare"><div class="container section">
+      <div class="section-heading"><div><p class="eyebrow">02 / СРАВНЕНИЕ</p><h2>Выбор за тобой<span class="accent">.</span></h2></div><p>Добавь до трёх моделей из каталога, чтобы сравнить их цену, раму, трансмиссию и другие параметры.</p></div>
+      <div class="compare-panel" id="compare-panel" aria-live="polite"></div>
+      <p id="compare-notice" class="notice" role="status"></p>
+    </div></section>
+    <section class="container section about" id="about">
+      <div class="about-art"><span>GO<br>YOUR<br><em>WAY.</em></span><img src="assets/hero.svg" alt="Велосипед для активного отдыха"></div>
+      <div class="about-copy"><p class="eyebrow">03 / О МАГАЗИНЕ</p><h2>Больше, чем<br>просто транспорт.</h2><p>VELO — веломагазин для тех, кто любит движение. Мы собрали модели для города, спортивных тренировок и путешествий.</p><details><summary>Как выбрать велосипед?</summary><p>Для асфальта и спокойных поездок подойдёт городской, для грунта и леса — горный, для скорости — шоссейный, а для смешанных маршрутов — гравийный.</p></details><details><summary>Как подобрать размер рамы?</summary><p>Ориентируйся на рост и таблицу размеров конкретной модели. При возможности проверь посадку перед покупкой.</p></details><details><summary>Что нужно для первой поездки?</summary><p>Шлем, фонари, насос, запасная камера и базовый набор инструментов помогут подготовиться к маршруту.</p></details></div>
+    </section>
+    <section class="container section contact-section" id="contacts"><div class="contact-copy"><p class="eyebrow">04 / ОБРАТНАЯ СВЯЗЬ</p><h2>Начни свой<br>маршрут<span class="accent">.</span></h2><p>Оставь заявку на подбор велосипеда. Укажи модель или расскажи, для каких поездок нужен велосипед.</p><small>Укажи контактный номер, чтобы мы могли связаться с тобой по заявке.</small></div>
+      <form id="contact-form" name="contact" method="POST" data-netlify="true" novalidate><input type="hidden" name="form-name" value="contact"><label for="name">Имя</label><input id="name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required><small class="error" id="name-error"></small><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required><small class="error" id="phone-error"></small><label for="model">Интересующая модель</label><select id="model" name="model"><option value="">Нужна помощь с выбором</option></select><button class="button primary" type="submit">Оставить заявку <span>↗</span></button><p id="form-status" role="status" class="form-status"></p></form>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="logo" href="#top"><span class="logo-mark">V.</span> VELO<span class="logo-dot">.</span></a><p>Свобода движения.</p></div><div><strong>Навигация</strong><a href="#catalog">Каталог</a><a href="#compare">Сравнение</a></div><div><strong>Контакты</strong><a href="tel:+79834217987">+7 (983) 421-79-87</a><a href="mailto:ztar@mail.ru">ztar@mail.ru</a></div><div><strong>VELO</strong><span>© 2026 VELO</span></div></div></footer>
+  <dialog id="product-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button type="button" class="close-button" id="close-dialog" aria-label="Закрыть окно">×</button><div id="dialog-content"></div></div></dialog>
+</body>
+</html>
