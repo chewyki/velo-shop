@@ -21,3 +21,5 @@ HTML, CSS, JavaScript.
 Скачать репозиторий и открыть файл index.html в браузере.
 
 ## Ссылка на сайт
+
+https://velo-shop-3f1v.netlify.app/
